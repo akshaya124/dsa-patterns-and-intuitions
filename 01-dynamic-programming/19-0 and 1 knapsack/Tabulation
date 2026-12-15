@@ -1,0 +1,21 @@
+class Solution {
+   
+    public int knapsack01(int[] wt, int[] val, int n, int W) {
+        int dp[][] = new int[n][W+1];
+        for(int i = wt[0];i<=W;i++){
+            dp[0][i] = val[0];
+        }
+        for(int i = 1;i<n;i++){
+            for(int w = 0;w<=W;w++){
+        int nottake = dp[i-1][w];
+        int take = Integer.MIN_VALUE;
+        if(wt[i]<=w){
+            take =  dp[i-1][w-wt[i]]+val[i];
+        }
+         dp[i][w] = Math.max(take,nottake);
+                
+            }
+        }
+        return dp[n-1][W];
+    }
+}
