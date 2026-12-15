@@ -1,0 +1,25 @@
+class Solution {
+    public int helper(int ind, int W,int dp[][], int[] wt,int[] val){
+        if(ind == 0){
+            if(wt[0]<=W){
+                return val[0];
+            }else{
+                return 0;
+            }
+        }
+        if(dp[ind][W]!=-1) return dp[ind][W];
+        int nottake = helper(ind-1,W,dp,wt,val);
+        int take = Integer.MIN_VALUE;
+        if(wt[ind]<=W){
+            take = helper(ind-1,W-wt[ind],dp,wt,val) + val[ind];
+        }
+        return dp[ind][W] = Math.max(take,nottake);
+    }
+    public int knapsack01(int[] wt, int[] val, int n, int W) {
+        int dp[][] = new int[n+1][W+1];
+        for(int a[] : dp){
+            Arrays.fill(a,-1);
+        }
+        return helper(n-1,W,dp,wt,val);
+    }
+}
