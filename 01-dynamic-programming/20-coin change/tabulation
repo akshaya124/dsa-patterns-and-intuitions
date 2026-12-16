@@ -1,0 +1,28 @@
+class Solution {
+    int dp[][];
+    
+    public int coinChange(int[] coins, int amount) {
+        int n = coins.length;
+        dp = new int[n+1][amount+1];
+        for(int T = 0;T<=amount;T++){
+            if(T%coins[0] == 0){
+                dp[0][T] = T/coins[0];
+            }else{
+                dp[0][T] = (int)(1e9);
+            }
+        }
+        for(int i = 1;i<n;i++){
+            for(int T = 0;T<=amount;T++){
+        int nottake = dp[i-1][T];
+        int take = (int)(1e9);
+        if(coins[i]<=T){
+            take = 1 + dp[i][T-coins[i]];
+        }
+        dp[i][T] = Math.min(nottake,take);
+
+            }
+        }
+         int ans = dp[n-1][amount];
+         return ans>=(int)(1e9)?-1:ans;
+    }
+}
