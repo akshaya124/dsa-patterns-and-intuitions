@@ -1,0 +1,25 @@
+class Solution {
+    int dp[][];
+    public int helper(int[] coins, int T, int idx){
+        if(idx == 0){
+            if(T%coins[0] == 0) return T/coins[0];
+            else return (int)(1e9);
+        }
+        if(dp[idx][T] != -1) return dp[idx][T];
+        int nottake = helper(coins,T,idx-1);
+        int take = (int)(1e9);
+        if(coins[idx]<=T){
+            take = 1 + helper(coins,T-coins[idx],idx);
+        }
+        return dp[idx][T] = Math.min(nottake,take);
+    }
+    public int coinChange(int[] coins, int amount) {
+        int n = coins.length;
+        dp = new int[n+1][amount+1];
+        for(int row[]: dp){
+            Arrays.fill(row,-1);
+        }
+         int ans = helper(coins,amount,n-1);
+         return ans>=(int)(1e9)?-1:ans;
+    }
+}
