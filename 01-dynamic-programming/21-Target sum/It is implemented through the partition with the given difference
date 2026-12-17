@@ -1,0 +1,34 @@
+class Solution {
+    public int helper(int n, int target, int[] arr, int dp[][]){
+    if(arr[0] == 0) dp[0][0] = 2;
+    else
+    dp[0][0] = 1;
+
+    if(arr[0] != 0 && arr[0]<=target){
+        dp[0][arr[0]] = 1;
+    }
+    for(int i = 1;i<n;i++){
+        for(int sum = 0;sum<=target;sum++){
+    int nottake = dp[i-1][sum];
+    int take = 0;
+    if(arr[i]<=sum){
+        take = dp[i-1][sum-arr[i]];
+    }
+        dp[i][sum] = (take + nottake);    
+        }
+    }
+    return dp[n-1][target];
+}
+    public int findTargetSumWays(int[] nums, int target) {
+        int n = nums.length;
+       int sum = 0;
+        for(int ele : nums){
+            sum += ele;
+        }
+        if(sum<target || ((sum-target)%2 != 0)) return 0;
+        int t = (sum-target)/2;
+        int dp[][] =  new int[n+1][t+1];
+        
+        return helper(n,t,nums,dp); 
+    }
+}
